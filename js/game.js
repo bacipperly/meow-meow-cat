@@ -1,5 +1,5 @@
 'use strict';
-// Meow Meow Cat: game design by Amelia, built with Dad.
+// Meow Meow Cat: a birthday party game, built with Dad.
 const W = 1024, H = 768;
 const cv = document.getElementById('game');
 const ctx = cv.getContext('2d');
@@ -727,7 +727,7 @@ function drawTitle() {
   text(ctx, 'Meow Meow Cat', W / 2, 150, 96, '#fff');
   text(ctx, "Lola's birthday party", W / 2, 240, 40, '#ffd23f');
   CAT_NAMES.forEach((n, i) => drawCat(ctx, n, 232 + i * 140, 520 + Math.sin(G.t * 3 + i) * 6, { t: G.t, hat: true, scale: 1.25, seed: i * 2, dir: i < 2 ? 1 : -1 }));
-  text(ctx, 'Game design by Amelia · built with Dad', W / 2, 720, 22, '#fff');
+  text(ctx, 'Made with love · built with Dad', W / 2, 720, 22, '#fff');
 }
 
 // ---------------------------------------------------------------- drawing: Lola's house

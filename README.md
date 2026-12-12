@@ -4,7 +4,7 @@ A birthday party game for the iPad. Start at Lola's house, drive to her birthday
 
 **Play it:** https://bacipperly.github.io/meow-meow-cat/
 
-Game design by Amelia, built with Dad.
+Designed by a young game designer, built with Dad.
 
 ## What you can do
 
