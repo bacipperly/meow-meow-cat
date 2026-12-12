@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meow Meow Cat">
+<meta name="theme-color" content="#ff8fc7">
+<title>Meow Meow Cat</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="top" class="hud"></div>
+<div id="center" class="hud"></div>
+<div id="pad" class="hud hidden">
+  <button class="pbtn" data-dir="up" aria-label="Forward">▲</button>
+  <button class="pbtn" data-dir="left" aria-label="Left">◀</button>
+  <button class="pbtn" data-dir="right" aria-label="Right">▶</button>
+  <button class="pbtn" data-dir="down" aria-label="Back">▼</button>
+</div>
+<div id="actions" class="hud"></div>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/arcade.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

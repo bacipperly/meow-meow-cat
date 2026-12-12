@@ -1,0 +1,83 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #ff8fc7;
+  font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", ui-rounded, system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  touch-action: none; overscroll-behavior: none;
+}
+canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.hud { position: fixed; z-index: 5; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hidden { display: none !important; }
+
+button {
+  font-family: inherit; font-weight: bold; color: #1a1a1a;
+  border: 4px solid #1a1a1a; border-radius: 22px; cursor: pointer;
+  box-shadow: 0 5px 0 #1a1a1a; touch-action: manipulation;
+  transition: transform .06s;
+}
+button:active, button.down { transform: translateY(4px); box-shadow: 0 1px 0 #1a1a1a; }
+
+#top {
+  top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; right: 10px;
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+#top button { font-size: 19px; padding: 9px 16px; background: #fff; }
+#top button.sing { background: #ffd23f; font-size: 21px; }
+#top button.home { background: #9fe3ff; }
+#top button.place { background: #a8f0a0; }
+#top button.cat { background: #ffc2e2; }
+#top button.exit { background: #ff9a9a; }
+
+#pad {
+  left: calc(env(safe-area-inset-left, 0px) + 16px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: 210px; height: 210px;
+}
+.pbtn {
+  position: absolute; width: 74px; height: 74px; font-size: 30px;
+  background: #fff; border-radius: 20px; padding: 0; opacity: .92;
+}
+.pbtn[data-dir=up] { left: 68px; top: 0; }
+.pbtn[data-dir=down] { left: 68px; bottom: 0; }
+.pbtn[data-dir=left] { left: 0; top: 68px; }
+.pbtn[data-dir=right] { right: 0; top: 68px; }
+
+#actions {
+  right: calc(env(safe-area-inset-right, 0px) + 16px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  display: flex; flex-direction: column-reverse; gap: 12px; align-items: flex-end;
+}
+#actions button { font-size: 24px; padding: 14px 22px; min-width: 150px; background: #fff; }
+#actions button.meow { background: #ff8fc7; font-size: 28px; min-width: 170px; }
+#actions button.hit { background: #ff6b5e; font-size: 30px; min-width: 170px; }
+#actions button.go { background: #ffd23f; }
+#actions button.play { background: #b9a2ff; }
+#actions button.jump { background: #7fd3ff; }
+
+#center {
+  left: 0; right: 0; bottom: 12%;
+  display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+}
+#center button { font-size: 30px; padding: 18px 34px; background: #ffd23f; }
+#center button.big { font-size: 40px; padding: 22px 48px; }
+#center button.inside { background: #ffb3d1; }
+#center button.outside { background: #a8f0a0; }
+#center button.sm { font-size: 22px; padding: 12px 22px; background: #fff; }
+
+.k { display: none; font-size: .6em; opacity: .7; margin-left: 6px; }
+body.has-kbd .k { display: inline; }
+
+@media (max-width: 700px), (max-height: 560px) {
+  #top button { font-size: 15px; padding: 6px 10px; }
+  #pad { width: 160px; height: 160px; }
+  .pbtn { width: 56px; height: 56px; font-size: 22px; }
+  .pbtn[data-dir=up], .pbtn[data-dir=down] { left: 52px; }
+  .pbtn[data-dir=left], .pbtn[data-dir=right] { top: 52px; }
+  #actions button { font-size: 18px; padding: 10px 14px; min-width: 110px; }
+  #actions button.meow, #actions button.hit { font-size: 20px; min-width: 120px; }
+  #center button { font-size: 22px; padding: 12px 20px; }
+  #center button.big { font-size: 28px; }
+}
